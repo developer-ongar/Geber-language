@@ -4,6 +4,7 @@ Geber is a programming language for chemistry and scientific computing.
 
 The language specification is in [LANGUAGE_SPEC.md](LANGUAGE_SPEC.md). Source
 files use the `.gbr` extension. The compiler bootstrap project is in `compiler/`.
+The Russian beginner's guide is [LEARN_GEBER.md](LEARN_GEBER.md).
 
 **Status:** compiler bootstrap source is in progress. The initial implementation
 accepts `program`, `start`, `show "text"`, and `finish`, emits LLVM IR, and uses
