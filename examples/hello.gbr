@@ -1,0 +1,5 @@
+program "Hello Geber"
+
+start
+    show "Hello from Geber!"
+finish

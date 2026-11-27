@@ -1,0 +1,10 @@
+[package]
+name = "geber"
+version = "0.1.0"
+edition = "2021"
+description = "Geber language compiler bootstrap"
+license = "MIT"
+
+[[bin]]
+name = "geber"
+path = "src/main.rs"
