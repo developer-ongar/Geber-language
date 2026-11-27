@@ -41,11 +41,13 @@ From the repository root:
 ```powershell
 cargo test --manifest-path compiler/Cargo.toml
 cargo run --manifest-path compiler/Cargo.toml -- check examples/hello.gbr
+cargo run --manifest-path compiler/Cargo.toml -- run examples/hello.gbr
 cargo run --manifest-path compiler/Cargo.toml -- build examples/hello.gbr --emit-llvm
 ./examples/hello.exe
 ```
 
-The build command writes `examples/hello.exe`; `--emit-llvm` also leaves
+`run` executes the currently supported `show` statements directly. The build
+command writes `examples/hello.exe`; `--emit-llvm` also leaves
 `examples/hello.ll` for inspection. These commands have not yet been verified
 in the current environment because its Rust toolchain is incomplete and Clang
 is unavailable.

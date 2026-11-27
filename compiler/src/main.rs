@@ -113,13 +113,14 @@ fn llvm_ir(lines: &[String]) -> String {
 
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.len() < 2 || !["check", "build"].contains(&args[0].as_str()) {
-        return Err("usage: geber check <file.gbr> | geber build <file.gbr> [--emit-llvm]".into());
+    if args.len() < 2 || !["check", "run", "build"].contains(&args[0].as_str()) {
+        return Err("usage: geber check <file.gbr> | geber run <file.gbr> | geber build <file.gbr> [--emit-llvm]".into());
     }
     let command = &args[0]; let input = PathBuf::from(&args[1]);
     let source = fs::read_to_string(&input).map_err(|e| format!("cannot read {}: {e}", input.display()))?;
     let ast = parse(&lex(&source)?)?;
     if command == "check" { println!("Geber: syntax is valid ({} show statements)", ast.len()); return Ok(()); }
+    if command == "run" { for line in ast { println!("{line}"); } return Ok(()); }
     let ir = llvm_ir(&ast);
     let llvm_path = input.with_extension("ll");
     let emit_llvm = args.iter().any(|a| a == "--emit-llvm");
